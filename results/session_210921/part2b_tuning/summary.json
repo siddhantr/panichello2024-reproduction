@@ -1,0 +1,100 @@
+{
+  "session": "210921.mat",
+  "n_trials": 445,
+  "n_units": 135,
+  "n_heldout_units_with_tuning": 135,
+  "state_labelling_per_half": [
+    {
+      "half": 0,
+      "n_label_units": 67,
+      "n_heldout": 68,
+      "median_null_sd": 0.054820651138004536,
+      "on_per_trial": 2.4247191011235953,
+      "off_per_trial": 3.2404494382022473,
+      "delay_frac_on": 0.3240153105321645,
+      "delay_frac_off": 0.3245832818866527
+    },
+    {
+      "half": 1,
+      "n_label_units": 68,
+      "n_heldout": 67,
+      "median_null_sd": 0.05591943306157903,
+      "on_per_trial": 2.5213483146067417,
+      "off_per_trial": 3.0719101123595505,
+      "delay_frac_on": 0.3333251018644277,
+      "delay_frac_off": 0.3211754537597234
+    }
+  ],
+  "tuning_peak_on_mean_sem": [
+    0.3858909598384024,
+    0.03140696414295807
+  ],
+  "tuning_peak_off_mean_sem": [
+    0.07986040208456933,
+    0.01842978185708396
+  ],
+  "diag_signrank_p_peak_on_vs0": 1.2851614125080724e-18,
+  "diag_signrank_p_peak_off_vs0": 0.0009119847712167401,
+  "diag_signrank_p_peak_on_vs_off": 1.2589527013061151e-11,
+  "eta2_on": {
+    "observed_mean": 0.20757011479855575,
+    "null_mean": 0.021204335523468135,
+    "null_p2_5": 0.01853534391312861,
+    "null_p97_5": 0.024725516835087752,
+    "p_empirical": 0.009900990099009901,
+    "corrected_mean": 0.18636577927508763,
+    "n_shuffles": 100
+  },
+  "eta2_off": {
+    "observed_mean": 0.052824249064979206,
+    "null_mean": 0.018273681783919814,
+    "null_p2_5": 0.01607932143502397,
+    "null_p97_5": 0.020873877420381208,
+    "p_empirical": 0.009900990099009901,
+    "corrected_mean": 0.0345505672810594,
+    "n_shuffles": 100
+  },
+  "eta2_bias_corrected_on_vs_off_signrank_p": 2.6150798651958927e-16,
+  "split_state_files": [
+    "states_labelled_by_half0.npz",
+    "states_labelled_by_half1.npz"
+  ],
+  "pop_rate_delay_mean_z": {
+    "all": 3.001812350251283,
+    "on": 4.52748731924966,
+    "off": -0.95363920466836
+  },
+  "pop_baseline_hz": [
+    7.448060075093868,
+    8.978485233407431
+  ],
+  "paper": {
+    "eta2_on": 0.082,
+    "eta2_off": 0.007,
+    "baseline_hz": "5.8 +/- 0.4",
+    "pop_on": "> 0 (P<0.001)",
+    "pop_off": "~0 (P=0.192)"
+  },
+  "settings": {
+    "session": "210921.mat",
+    "n_shuffles": 50,
+    "solver": "sgd",
+    "n_jobs": 7,
+    "n_null": 100,
+    "window": [
+      0.0,
+      1400.0
+    ],
+    "seed": 0,
+    "max_trials": null
+  },
+  "assumptions": [
+    "Halves swapped so every unit is held out once.",
+    "Tuning = mean over all (trial, time) points of a cue in the state (pooled).",
+    "Null tuning: cue labels shuffled across trials, aligned to the null's own preferred cue, averaged over 100 shuffles, then subtracted.",
+    "Variance explained = one-way eta^2 of per-trial state-restricted delay means; eta^2 is biased upward by ~ (k-1)/(n-1), hence the shuffled reference.",
+    "Population rate uses raw (non-z-scored) rates of held-out units.",
+    "Classifier solver for labelling: sgd."
+  ],
+  "runtime_min": 1.28
+}

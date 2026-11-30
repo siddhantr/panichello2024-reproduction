@@ -1,0 +1,79 @@
+{
+  "session": "210921.mat",
+  "n_trials_in_file": 496,
+  "n_trials_classified": 445,
+  "n_trials_excluded": {
+    "incorrect": 51
+  },
+  "n_units_in_file": 135,
+  "n_units_used": 135,
+  "n_units_below_1000_spikes_in_file": 31,
+  "n_time_points": 185,
+  "n_shuffles": 50,
+  "delay_mean_accuracy_real": 0.7762192863316458,
+  "delay_mean_accuracy_shuffled_mean": 0.5035550067909618,
+  "delay_mean_confidence_real": 0.6158299446105957,
+  "preferred_cue": 7.0,
+  "diagnostic_empirical_p_delay_accuracy_vs_shuffles": 0.0196078431372549,
+  "diagnostic_note": "Single-session permutation check, NOT the paper's test (paper: sign-rank across sessions/time). Minimum attainable p with 50 shuffles = 0.020.",
+  "n_fits_hitting_iteration_limit": 0,
+  "runtime_min": 1.1,
+  "params": {
+    "session": "210921.mat",
+    "n_shuffles": 50,
+    "published_n_shuffles": 50,
+    "boxcar_ms": 100.0,
+    "step_ms": 10.0,
+    "boxcar_alignment": "centred [t-50,t+50) (ASSUMPTION)",
+    "tmin_ms": -440.0,
+    "tmax_ms": 1400.0,
+    "delay_window_ms": [
+      500.0,
+      1400.0
+    ],
+    "lambda_": "auto",
+    "solver_option": "fitclinear",
+    "solver_used": "sgd",
+    "seed": 0,
+    "min_spikes": 0,
+    "spks_axis_permutation": [
+      0,
+      1,
+      2
+    ],
+    "cue_pairing": {
+      "labels": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0
+      ],
+      "method": "cueAng + 180 deg",
+      "angles_deg": {
+        "1.0": 225.0,
+        "2.0": 270.0,
+        "3.0": 315.0,
+        "4.0": 0.0,
+        "5.0": 45.0,
+        "6.0": 90.0,
+        "7.0": 135.0,
+        "8.0": 180.0
+      },
+      "cueAng_units_detected": "radians"
+    },
+    "n_workers": 7
+  },
+  "assumptions": [
+    "Boxcar centred on each sample time (paper does not state alignment).",
+    "Ridge logistic, Lambda=1/n, bias unpenalised (fitclinear defaults). Solver used: sgd. The authors' solver setting is not reported; 'fitclinear' mode assumes they kept MATLAB defaults (SGD for >100 units). SGD emulation follows the documented defaults; sample order, learn-rate halving and early stopping internals are approximations.",
+    "Class balancing: larger class randomly subsampled once per test trial (and once per shuffle repetition), shared across time points.",
+    "Shuffle: training labels permuted after balancing; one permutation per test trial per repetition, fixed across time points.",
+    "z-score uses ddof=1 (MATLAB zscore); zero-variance cells set to 0.",
+    "Paper's <1000-spike unit exclusion cannot be recomputed from trial epochs; no extra exclusion unless --min-spikes is given.",
+    "Opposite location derived from cueAng (+180 deg), verified per session."
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "session": "210921.mat",
+  "n_trials": 445,
+  "n_units_total": 135,
+  "n_units_above_1hz": 104,
+  "n_pairs": 5356,
+  "states_file": null,
+  "peak_rule": "window",
+  "state_definition": "Part 2 full population",
+  "modes": {
+    "delay": {
+      "n_trials": 445,
+      "n_pairs_used": 5356,
+      "peak_rule_counts": {
+        "global_rule": 50,
+        "window_rule": 178,
+        "window_only": 128
+      },
+      "pct_pairs_significant_mean_over_cues": 0.41542195668409265,
+      "mean_md_real": 43.142857142857146,
+      "null_mean": 34.31214285714285,
+      "null_sd": 0.8532714441690885,
+      "z": 10.349243896605024,
+      "fr_matched_mean_md": 43.333333333333336,
+      "fr_matched_z": 4.155612987541049,
+      "n_null": 50
+    }
+  },
+  "joint_selectivity": {
+    "ratio_obs_over_expected": 1.149849720910262,
+    "n_both_total": 1,
+    "expected_both_total": 0.8696788648244959,
+    "pct_pairs_joint_mean": 1.9697535474234504,
+    "pct_pairs_ccg_mean": 0.41542195668409265,
+    "pct_units_selective": 74.03846153846155,
+    "pct_units_connected": 77.88461538461539,
+    "pct_units_jointsel_and_connected": 1.9230769230769231
+  },
+  "geo_mean_rate_per_cue_hz": {
+    "1": 6.484806281029984,
+    "2": 6.086098681566836,
+    "3": 6.3440233130209815,
+    "4": 6.622789010567853,
+    "5": 5.618665646562768,
+    "6": 9.42879798510812,
+    "7": 11.17450255374204,
+    "8": 9.486782735043995
+  },
+  "paper": {
+    "pct_pairs_significant": "1.36 \u00b1 0.22 %",
+    "z_delay": "> 0, P=1.2e-5 across sessions",
+    "z_on": "n.s. (P=0.129)",
+    "z_off": "> 0 (P=2.5e-5)",
+    "fr_matched": "delay P<0.001; On P=0.062; Off P=0.001",
+    "joint_selective_pairs": "1.47 \u00b1 0.4 %",
+    "ccg_pairs_per_cue": "1.4 \u00b1 0.2 %",
+    "obs_over_expected": 2.5,
+    "units_selective": "55%",
+    "units_connected": "81%",
+    "units_jointsel_connected": "10.4%"
+  },
+  "settings": {
+    "session": "210921.mat",
+    "states": null,
+    "modes": "delay",
+    "n_null": 50,
+    "n_null_states": 25,
+    "pair_block": 2000,
+    "n_jobs": 7,
+    "allow_zero_lag": false,
+    "peak_rule": "window",
+    "states_split": null,
+    "seed": 0
+  },
+  "assumptions": [
+    "jitter CCG computed as the exact expectation over all 25 ms jitters (windows tiled from 500 ms); jitter.m/xcorr_gm.m are not public.",
+    "CCG denominator uses spike counts over the lag-dependent overlap (as in the printed equation); jitter CCG uses the jittered counts.",
+    "Peak = argmax over all lags -100..100; significant if 1<=|lag|<=10 ms and > mean + 7 SD (ddof=1) of 50<|lag|<100; peaks at 0 ms excluded.",
+    "Units: mean delay rate > 1 Hz over correct trials (window for the 1 Hz rule not specified); the same units are used for On/Off modes.",
+    "Null: within each cue pair, one random relabelling of trials per iteration shared by all neuron pairs ('within each pair of neurons' could also mean independent relabelling per neuron pair).",
+    "FR-matched control uses cueAngIdx 1-4 and 5-8, assuming the dataset's cue numbering equals the paper's.",
+    "State masks: each 1 ms bin takes the state of the nearest 10 ms sample.",
+    "Joint selectivity: spike counts 0-400 ms, one-way ANOVA p<0.05; ratio = sum_c P(both_c) / sum_c P(joint_c) P(ccg_c)."
+  ],
+  "runtime_min": 1.69
+}

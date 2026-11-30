@@ -1,0 +1,87 @@
+{
+  "source_npz": "part1_outputs/210921_sgd_shuf50_20261014-144752/part1_results.npz",
+  "n_trials": 445,
+  "n_shuffles": 50,
+  "window_ms": [
+    0.0,
+    1400.0
+  ],
+  "on_per_trial": {
+    "n": 445,
+    "mean": 2.4,
+    "sem": 0.07585261226435548,
+    "median": 3.0
+  },
+  "off_per_trial": {
+    "n": 445,
+    "mean": 2.851685393258427,
+    "sem": 0.08333721731879219,
+    "median": 3.0
+  },
+  "incorrect_per_trial": {
+    "n": 445,
+    "mean": 0.15955056179775282,
+    "sem": 0.02033128676055728,
+    "median": 0.0
+  },
+  "on_duration_ms": {
+    "n": 1068,
+    "mean": 217.97752808988764,
+    "sem": 4.6133369833065485,
+    "median": 170.0
+  },
+  "off_duration_ms": {
+    "n": 1269,
+    "mean": 143.40425531914894,
+    "sem": 3.149849881891358,
+    "median": 100.0
+  },
+  "on_duration_ms_excluding_edge_truncated": {
+    "n": 842,
+    "mean": 201.15201900237528,
+    "sem": 4.331870656927969,
+    "median": 160.0
+  },
+  "off_duration_ms_excluding_edge_truncated": {
+    "n": 1057,
+    "mean": 147.5496688741722,
+    "sem": 3.386108060601533,
+    "median": 110.0
+  },
+  "fraction_delay_points_on": 0.3562168168909742,
+  "fraction_delay_points_off": 0.3068526978639338,
+  "diagnostic_fraction_points_where_conf_1_cannot_reach_threshold": 0.0016734401147501792,
+  "diagnostic_median_null_sd": 0.0688856430300488,
+  "diagnostic_fraction_points_abs_z_below_threshold": 0.517953621802534,
+  "paper_values_all_sessions_pooled": {
+    "on_per_trial_mean": 2.35,
+    "on_per_trial_median": 2.0,
+    "off_per_trial_mean": 3.74,
+    "off_per_trial_median": 4.0,
+    "on_dur_mean_ms": 192.4,
+    "on_dur_median_ms": 150.0,
+    "off_dur_mean_ms": 146.1,
+    "off_dur_median_ms": 100.0,
+    "incorrect_per_trial_mean": 0.11
+  },
+  "settings": {
+    "npz": null,
+    "window": [
+      0.0,
+      1400.0
+    ],
+    "z_thresh": 1.96,
+    "alpha": 0.05,
+    "off_p": 0.2,
+    "off_min_points": 5,
+    "split_sign": true,
+    "off_include_negative": false,
+    "example_trial": null
+  },
+  "assumptions": [
+    "getClust.m not public: clusters = contiguous |z|>1.96 runs, split at sign changes (disable with --no-split-sign); mass = sum(z).",
+    "Labelling/counting window 0-1400 ms (paper: 'cue and delay epochs').",
+    "Points in significant negative clusters are not counted as Off (--off-include-negative to change).",
+    "States truncated by the window edges are counted; durations without them are also reported."
+  ]
+}

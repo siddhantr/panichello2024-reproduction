@@ -1,0 +1,8 @@
+# raw data (download from Dryad)
+*.mat
+# large intermediate arrays
+*.npz
+*.npy
+__pycache__/
+.DS_Store
+.ipynb_checkpoints/
